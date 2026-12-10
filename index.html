@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DL Pick List">
+<meta name="theme-color" content="#0f1420">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/jpeg" href="img/s-castle.jpg">
+<link rel="apple-touch-icon" href="img/s-castle.jpg">
+<title>Disneyland &amp; DCA Holiday Pick List — Dec 10, 2026</title>
+<style>
+  :root {
+    --bg: #0f1420;
+    --surface: #182032;
+    --surface-2: #202a42;
+    --card-picked: #1b2e2a;
+    --border: rgba(255,255,255,0.09);
+    --border-picked: #34d399;
+    --text: #f3f5f9;
+    --muted: #9aa7bd;
+    --gold: #f5c451;
+    --crimson: #e04f5f;
+    --green: #34d399;
+    --blue: #60a5fa;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.35;
+    padding-bottom: 96px;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(15, 20, 32, 0.95);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 14px; }
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 0 9px;
+    flex-wrap: wrap;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .hero .sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .dl-links {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .pill-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: background .15s, border-color .15s;
+  }
+  .pill-btn:hover { background: #2a3756; border-color: rgba(255,255,255,0.22); }
+  .pill-btn.gold { background: rgba(245,196,81,0.14); border-color: rgba(245,196,81,0.4); color: var(--gold); }
+
+  .controls { padding-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .search-row { display: flex; gap: 8px; }
+  .search {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 14px;
+    outline: none;
+  }
+  .search:focus { border-color: var(--gold); }
+  .park-select {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 13px;
+    outline: none;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .tab.active {
+    background: var(--gold);
+    color: #141720;
+    border-color: var(--gold);
+  }
+  .tab.picked-tab.active {
+    background: var(--green);
+    border-color: var(--green);
+    color: #082018;
+  }
+
+  .status-bar {
+    padding: 10px 0 4px;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .group-hdr {
+    grid-column: 1 / -1;
+    margin: 12px 0 2px;
+    padding: 6px 10px;
+    background: rgba(255,255,255,0.04);
+    border-left: 3px solid var(--gold);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #dbe6f7;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .group-hdr:first-child { margin-top: 2px; }
+  .group-hdr span { color: var(--muted); font-weight: 600; font-size: 11px; }
+
+  .list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding-top: 4px;
+  }
+  @media (min-width: 680px) {
+    .list { grid-template-columns: 1fr 1fr; }
+  }
+
+  .card {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 9px;
+    cursor: pointer;
+    transition: transform .08s, border-color .15s, background .15s;
+    position: relative;
+  }
+  .card:active { transform: scale(0.99); }
+  .card.picked {
+    background: var(--card-picked);
+    border-color: var(--border-picked);
+  }
+
+  .thumb-wrap {
+    position: relative;
+    width: 88px;
+    height: 88px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0a0d16;
+  }
+  .thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .typical-badge {
+    position: absolute;
+    left: 4px;
+    bottom: 4px;
+    background: rgba(15,20,32,0.88);
+    color: var(--gold);
+    border: 1px solid rgba(245,196,81,0.5);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 5px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+  .zoom-btn {
+    position: absolute;
+    right: 4px;
+    top: 4px;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    border: none;
+    background: rgba(0,0,0,0.58);
+    color: #fff;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .zoom-btn:hover { background: rgba(0,0,0,0.85); }
+
+  .info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding-right: 26px;
+  }
+  .meta-tags {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .tag {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+  .tag.cat-rides { background: rgba(96,165,250,0.16); color: #93c5fd; }
+  .tag.cat-food { background: rgba(245,196,81,0.16); color: #fcd34d; }
+  .tag.cat-shows { background: rgba(244,114,182,0.16); color: #f9a8d4; }
+  .tag.cat-flex { background: rgba(167,139,250,0.18); color: #c4b5fd; }
+  .tag.park { background: rgba(255,255,255,0.08); color: var(--muted); }
+
+  .name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    word-break: break-word;
+  }
+  .where {
+    font-size: 12px;
+    color: var(--muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .check {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    border: 2px solid rgba(255,255,255,0.24);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: transparent;
+    transition: all .15s;
+  }
+  .card.picked .check {
+    background: var(--green);
+    border-color: var(--green);
+    color: #062116;
+  }
+
+  /* Sticky bottom dock */
+  .dock {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 40;
+    background: rgba(15, 20, 32, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  }
+  .dock-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .dock-count { font-size: 14px; font-weight: 700; }
+  .dock-count span { color: var(--green); }
+  .dock-actions { display: flex; gap: 8px; }
+  .btn-primary {
+    background: var(--green);
+    color: #062116;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-ghost {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Modal / Lightbox */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(5, 8, 15, 0.84);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 460px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 18px;
+    padding: 16px;
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .modal-head h2 { margin: 0; font-size: 17px; }
+  .close-x {
+    border: none;
+    background: var(--surface-2);
+    color: var(--text);
+    width: 30px; height: 30px;
+    border-radius: 999px;
+    font-size: 16px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .modal-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #0a0d16;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .credit-box {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 10px;
+    word-break: break-word;
+  }
+  .credit-box a { color: var(--blue); }
+  .itin-pre {
+    white-space: pre-wrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    background: #0c101b;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    color: #dbe6f7;
+    max-height: 52vh;
+    overflow-y: auto;
+  }
+  .empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 40px 16px;
+    font-size: 14px;
+    grid-column: 1 / -1;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>✨ Disneyland &amp; DCA Pick List</h1>
+        <div class="sub">Thu, Dec 10, 2026 · All 245 items with photos · Tap to pick</div>
+      </div>
+      <div class="dl-links">
+        <a class="pill-btn gold" href="disneyland-picklist-phone.html" download>📱 Offline File</a>
+        <a class="pill-btn" href="disneyland-picklist-photos.zip" download>⬇ ZIP</a>
+        <a class="pill-btn" href="credits.csv" download>CSV</a>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="search-row">
+        <input id="search" class="search" type="search" placeholder="Search all 245 rides, food, shows, extras..." autocomplete="off">
+        <select id="parkFilter" class="park-select" aria-label="Filter by park">
+          <option value="all">Both Parks</option>
+          <option value="DL">Disneyland</option>
+          <option value="DCA">DCA</option>
+          <option value="Resort">Hotels / Both</option>
+        </select>
+      </div>
+      <div class="tabs" id="tabs"></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="status-bar">
+    <span id="showingCount">Showing 245 items</span>
+    <span>Tap 🔍 on any photo for credit &amp; full view</span>
+  </div>
+  <div class="list" id="list"></div>
+</main>
+
+<div class="dock">
+  <div class="dock-inner">
+    <div class="dock-count"><span id="pickCount">0</span> / 245 picked</div>
+    <div class="dock-actions">
+      <button id="clearBtn" class="btn-ghost" type="button">Clear</button>
+      <button id="exportBtn" class="btn-primary" type="button" disabled>View Picks</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox modal -->
+<div class="modal-bg" id="photoModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h2 id="mTitle"></h2>
+        <div class="sub" id="mWhere" style="color:var(--muted);font-size:12px;margin-top:2px;"></div>
+      </div>
+      <button class="close-x" id="mClose" aria-label="Close">✕</button>
+    </div>
+    <img id="mImg" class="modal-img" alt="">
+    <div class="credit-box" id="mCredit"></div>
+  </div>
+</div>
+
+<!-- Itinerary / Picks modal -->
+<div class="modal-bg" id="picksModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Your Dec 10, 2026 Picks</h2>
+      <button class="close-x" id="pClose" aria-label="Close">✕</button>
+    </div>
+    <pre class="itin-pre" id="picksText"></pre>
+    <div style="display:flex;gap:8px;margin-top:10px;justify-content:flex-end;">
+      <button class="btn-ghost" id="sharePicksBtn" type="button" style="display:none;">Share</button>
+      <button class="btn-primary" id="copyPicksBtn" type="button">Copy Picks</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const ITEMS = [{"id": "r-railroad", "cat": "rides", "name": "Disneyland Railroad", "where": "Disneyland Park · Main Street, U.S.A.", "park": "DL", "group": "Disneyland Park · Main Street, U.S.A.", "img": "img/r-railroad.jpg", "source": "https://commons.wikimedia.org/wiki/File:Disneyland_200707_Number5_NewOrleansSquare.jpg", "credit": "Wikimedia Commons [Disneyland_200707_Number5_NewOrleansSquare.jpg]", "typical": false}, {"id": "r-lincoln", "cat": "rides", "name": "Great Moments with Mr. Lincoln", "where": "Disneyland Park · Main Street, U.S.A.", "park": "DL", "group": "Disneyland Park · Main Street, U.S.A.", "img": "img/r-lincoln.jpg", "source": "https://commons.wikimedia.org/wiki/File:Mr_Lincoln_animatronic_1,_Great_Moments_With_Mr_Lincoln,_Main_Street,_Disneyland,_Anaheim,_California.jpg", "credit": "Wikimedia Commons — Cory Doctorow (CC BY-SA 2.0) [Mr Lincoln animatronic 1, Great Moments With Mr Lincoln, Main Street, Disneyland, Anaheim, California.jpg]", "typical": false}, {"id": "r-vehicles", "cat": "rides", "name": "Main Street Vehicles", "where": "Disneyland Park · Main Street, U.S.A.", "park": "DL", "group": "Disneyland Park · Main Street, U.S.A.", "img": "img/r-vehicles.jpg", "source": "https://commons.wikimedia.org/wiki/File:Disneyland_Main_Street_Vehicles.jpg", "credit": "Wikimedia Commons — Jeremy Thompson (CC BY 2.0) [Disneyland Main Street Vehicles.jpg]", "typical": false}, {"id": "r-treehouse", "cat": "rides", "name": "Adventureland Treehouse", "where": "Disneyland Park · Adventureland", "park": "DL", "group": "Disneyland Park · Adventureland", "img": "img/r-treehouse.jpg", "source": "https://disneyland.disney.go.com/attractions/disneyland/adventureland-treehouse/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-indy", "cat": "rides", "name": "Indiana Jones Adventure", "where": "Disneyland Park · Adventureland", "park": "DL", "group": "Disneyland Park · Adventureland", "img": "img/r-indy.jpg", "source": "https://disneyland.disney.go.com/attractions/disneyland/indiana-jones-adventure/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-jungle", "cat": "rides", "name": "Jungle Cruise", "where": "Disneyland Park · Adventureland", "park": "DL", "group": "Disneyland Park · Adventureland", "img": "img/r-jungle.jpg", "source": "https://disneyland.disney.go.com/attractions/disneyland/jungle-cruise/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-tiki", "cat": "rides", "name": "Walt Disney's Enchanted Tiki Room", "where": "Disneyland Park · Adventureland", "park": "DL", "group": "Disneyland Park · Adventureland", "img": "img/r-tiki.jpg", "source": "https://commons.wikimedia.org/wiki/File:Tiki_Room_Exterior_(7192731490).jpg", "credit": "Wikimedia Commons — Steven Miller (CC BY 2.0) [Tiki Room Exterior (7192731490).jpg]", "typical": false}, {"id": "r-mansion", "cat": "rides", "name": "Haunted Mansion Holiday", "where": "Disneyland Park · New Orleans Square", "park": "DL", "group": "Disneyland Park · New Orleans Square", "img": "img/r-mansion.jpg", "source": "https://disneyparksblog.com/dlr/guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Guide)", "typical": false}, {"id": "r-pirates", "cat": "rides", "name": "Pirates of the Caribbean", "where": "Disneyland Park · New Orleans Square", "park": "DL", "group": "Disneyland Park · New Orleans Square", "img": "img/r-pirates.jpg", "source": "https://disneyland.disney.go.com/attractions/disneyland/pirates-of-the-caribbean/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-canoes", "cat": "rides", "name": "Davy Crockett's Explorer Canoes", "where": "Disneyland Park · Bayou Country", "park": "DL", "group": "Disneyland Park · Bayou Country", "img": "img/r-canoes.jpg", "source": "https://disneyland.disney.go.com/attractions/disneyland/davy-crocketts-explorer-canoes/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-pooh", "cat": "rides", "name": "The Many Adventures of Winnie the Pooh", "where": "Disneyland Park · Bayou Country", "park": "DL", "group": "Disneyland Park · Bayou Country", "img": "img/r-pooh.jpg", "source": "https://disneyland.disney.go.com/attractions/disneyland/many-adventures-of-winnie-the-pooh/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-tiana", "cat": "rides", "name": "Tiana's Bayou Adventure", "where": "Disneyland Park · Bayou Country", "park": "DL", "group": "Disneyland Park · Bayou Country", "img": "img/r-tiana.jpg", "source": "https://commons.wikimedia.org/wiki/File%3ATiana%27s_Bayou_Adventure_at_Disneyland.jpg", "credit": "Wikimedia Commons — Contributor19 (CC BY 4.0) [Tiana's Bayou Adventure at Disneyland.jpg]", "typical": false}, {"id": "r-thunder", "cat": "rides", "name": "Big Thunder Mountain Railroad", "where": "Disneyland Park · Frontierland", "park": "DL", "group": "Disneyland Park · Frontierland", "img": "img/r-thunder.jpg", "source": "https://disneyland.disney.go.com/attractions/disneyland/big-thunder-mountain-railroad/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-twain", "cat": "rides", "name": "Mark Twain Riverboat", "where": "Disneyland Park · Frontierland", "park": "DL", "group": "Disneyland Park · Frontierland", "img": "img/r-twain.jpg", "source": "https://disneyland.disney.go.com/attractions/disneyland/mark-twain-riverboat/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-island", "cat": "rides", "name": "Pirate's Lair on Tom Sawyer Island", "where": "Disneyland Park · Frontierland", "park": "DL", "group": "Disneyland Park · Frontierland", "img": "img/r-island.jpg", "source": "https://disneyland.disney.go.com/attractions/disneyland/pirates-lair-on-tom-sawyer-island/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-columbia", "cat": "rides", "name": "Sailing Ship Columbia", "where": "Disneyland Park · Frontierland", "park": "DL", "group": "Disneyland Park · Frontierland", "img": "img/r-columbia.jpg", "source": "https://disneyland.disney.go.com/attractions/disneyland/sailing-ship-columbia/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-falcon", "cat": "rides", "name": "Millennium Falcon: Smugglers Run", "where": "Disneyland Park · Star Wars: Galaxy's Edge", "park": "DL", "group": "Disneyland Park · Star Wars: Galaxy's Edge", "img": "img/r-falcon.jpg", "source": "https://commons.wikimedia.org/wiki/File:Millennium_Falcon_Panorama_(48512183287).jpg", "credit": "Wikimedia Commons [Millennium_Falcon_Panorama_(48512183287).jpg]", "typical": false}, {"id": "r-rise", "cat": "rides", "name": "Star Wars: Rise of the Resistance", "where": "Disneyland Park · Star Wars: Galaxy's Edge", "park": "DL", "group": "Disneyland Park · Star Wars: Galaxy's Edge", "img": "img/r-rise.jpg", "source": "https://disneyland.disney.go.com/attractions/disneyland/star-wars-rise-of-the-resistance/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-smallworld", "cat": "rides", "name": "\"it's a small world\" Holiday", "where": "Disneyland Park · Fantasyland", "park": "DL", "group": "Disneyland Park · Fantasyland", "img": "img/r-smallworld.jpg", "source": "https://disneyland.disney.go.com/attractions/disneyland/its-a-small-world/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-alice", "cat": "rides", "name": "Alice in Wonderland", "where": "Disneyland Park · Fantasyland", "park": "DL", "group": "Disneyland Park · Fantasyland", "img": "img/r-alice.jpg", "source": "https://disneyland.disney.go.com/attractions/disneyland/alice-in-wonderland/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-bluey", "cat": "rides", "name": "Bluey's Best Day Ever!", "where": "Disneyland Park · Fantasyland", "park": "DL", "group": "Disneyland Park · Fantasyland", "img": "img/r-bluey.jpg", "source": "https://disneyland.disney.go.com/entertainment/disneyland/blueys-best-day-ever/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-casey", "cat": "rides", "name": "Casey Jr. Circus Train", "where": "Disneyland Park · Fantasyland", "park": "DL", "group": "Disneyland Park · Fantasyland", "img": "img/r-casey.jpg", "source": "https://disneyland.disney.go.com/attractions/disneyland/casey-jr-circus-train/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-dumbo", "cat": "rides", "name": "Dumbo the Flying Elephant", "where": "Disneyland Park · Fantasyland", "park": "DL", "group": "Disneyland Park · Fantasyland", "img": "img/r-dumbo.jpg", "source": "https://commons.wikimedia.org/wiki/File:Disneyland_-_40369337103.jpg", "credit": "Wikimedia Commons — Jeremy Thompson (CC BY 2.0) [Disneyland - 40369337103.jpg]", "typical": false}, {"id": "r-carrousel", "cat": "rides", "name": "King Arthur Carrousel", "where": "Disneyland Park · Fantasyland", "park": "DL", "group": "Disneyland Park · Fantasyland", "img": "img/r-carrousel.jpg", "source": "https://commons.wikimedia.org/wiki/File:King_Arthur_Carrousel.jpg", "credit": "Wikimedia Commons [King_Arthur_Carrousel.jpg]", "typical": false}, {"id": "r-teacups", "cat": "rides", "name": "Mad Tea Party", "where": "Disneyland Park · Fantasyland", "park": "DL", "group": "Disneyland Park · Fantasyland", "img": "img/r-teacups.jpg", "source": "https://commons.wikimedia.org/wiki/File:TeacupsMadTeaParty_wb.jpg", "credit": "Wikimedia Commons [TeacupsMadTeaParty_wb.jpg]", "typical": false}, {"id": "r-matterhorn", "cat": "rides", "name": "Matterhorn Bobsleds", "where": "Disneyland Park · Fantasyland", "park": "DL", "group": "Disneyland Park · Fantasyland", "img": "img/r-matterhorn.jpg", "source": "https://disneyland.disney.go.com/attractions/disneyland/matterhorn-bobsleds/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-toad", "cat": "rides", "name": "Mr. Toad's Wild Ride", "where": "Disneyland Park · Fantasyland", "park": "DL", "group": "Disneyland Park · Fantasyland", "img": "img/r-toad.jpg", "source": "https://disneyland.disney.go.com/attractions/disneyland/mr-toads-wild-ride/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-peterpan", "cat": "rides", "name": "Peter Pan's Flight", "where": "Disneyland Park · Fantasyland", "park": "DL", "group": "Disneyland Park · Fantasyland", "img": "img/r-peterpan.jpg", "source": "https://commons.wikimedia.org/wiki/File:Dlp_peter_pan.jpg", "credit": "Wikimedia Commons — Carterhawk (CC BY-SA 3.0) [Dlp peter pan.jpg]", "typical": false}, {"id": "r-pinocchio", "cat": "rides", "name": "Pinocchio's Daring Journey", "where": "Disneyland Park · Fantasyland", "park": "DL", "group": "Disneyland Park · Fantasyland", "img": "img/r-pinocchio.jpg", "source": "https://disneyland.disney.go.com/attractions/disneyland/pinocchios-daring-journey/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-snowwhite", "cat": "rides", "name": "Snow White's Enchanted Wish", "where": "Disneyland Park · Fantasyland", "park": "DL", "group": "Disneyland Park · Fantasyland", "img": "img/r-snowwhite.jpg", "source": "https://disneyland.disney.go.com/attractions/disneyland/snow-whites-enchanted-wish/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-storybook", "cat": "rides", "name": "Storybook Land Canal Boats", "where": "Disneyland Park · Fantasyland", "park": "DL", "group": "Disneyland Park · Fantasyland", "img": "img/r-storybook.jpg", "source": "https://disneyland.disney.go.com/attractions/disneyland/storybook-land-canal-boats/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-gadget", "cat": "rides", "name": "Chip 'n' Dale's GADGETcoaster", "where": "Disneyland Park · Mickey's Toontown", "park": "DL", "group": "Disneyland Park · Mickey's Toontown", "img": "img/r-gadget.jpg", "source": "https://commons.wikimedia.org/wiki/File:Gadget%27s_Go_Coaster_(Disneyland).jpg", "credit": "Wikimedia Commons — Randomgbear at en.wikipedia (CC BY-SA 3.0) [Gadget's Go Coaster (Disneyland).jpg]", "typical": false}, {"id": "r-railway", "cat": "rides", "name": "Mickey & Minnie's Runaway Railway", "where": "Disneyland Park · Mickey's Toontown", "park": "DL", "group": "Disneyland Park · Mickey's Toontown", "img": "img/r-railway.jpg", "source": "https://commons.wikimedia.org/wiki/File:Mickey_%26_Minnie%27s_Runaway_Railway_(Disneyland)_1.jpg", "credit": "Wikimedia Commons — Cory Doctorow (CC BY-SA 2.0) [Mickey & Minnie's Runaway Railway (Disneyland) 1.jpg]", "typical": false}, {"id": "r-roger", "cat": "rides", "name": "Roger Rabbit's Car Toon Spin", "where": "Disneyland Park · Mickey's Toontown", "park": "DL", "group": "Disneyland Park · Mickey's Toontown", "img": "img/r-roger.jpg", "source": "https://disneyland.disney.go.com/attractions/disneyland/roger-rabbits-car-toon-spin/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-orbitor", "cat": "rides", "name": "Astro Orbitor", "where": "Disneyland Park · Tomorrowland", "park": "DL", "group": "Disneyland Park · Tomorrowland", "img": "img/r-orbitor.jpg", "source": "https://commons.wikimedia.org/wiki/File:Astro_Orbitor_at_Disneyland.jpg", "credit": "Wikimedia Commons — Wikimedia Commons contributor (CC BY-SA 3.0) [Astro Orbitor at Disneyland.jpg]", "typical": false}, {"id": "r-autopia", "cat": "rides", "name": "Autopia", "where": "Disneyland Park · Tomorrowland", "park": "DL", "group": "Disneyland Park · Tomorrowland", "img": "img/r-autopia.jpg", "source": "https://commons.wikimedia.org/wiki/File:Autopia_at_Disneyland%2C_Nov_2005_-_DL05_039.jpg", "credit": "Wikimedia Commons [Autopia_at_Disneyland,_Nov_2005_-_DL05_039.jpg]", "typical": false}, {"id": "r-buzz", "cat": "rides", "name": "Buzz Lightyear Astro Blasters", "where": "Disneyland Park · Tomorrowland", "park": "DL", "group": "Disneyland Park · Tomorrowland", "img": "img/r-buzz.jpg", "source": "https://disneyland.disney.go.com/attractions/disneyland/buzz-lightyear-astro-blasters/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-monorail", "cat": "rides", "name": "Disneyland Monorail", "where": "Disneyland Park · Tomorrowland", "park": "DL", "group": "Disneyland Park · Tomorrowland", "img": "img/r-monorail.jpg", "source": "https://disneyland.disney.go.com/attractions/disneyland/disneyland-monorail/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-nemo", "cat": "rides", "name": "Finding Nemo Submarine Voyage", "where": "Disneyland Park · Tomorrowland", "park": "DL", "group": "Disneyland Park · Tomorrowland", "img": "img/r-nemo.jpg", "source": "https://disneyland.disney.go.com/attractions/disneyland/finding-nemo-submarine-voyage/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-space", "cat": "rides", "name": "Space Mountain", "where": "Disneyland Park · Tomorrowland", "park": "DL", "group": "Disneyland Park · Tomorrowland", "img": "img/r-space.jpg", "source": "https://disneyland.disney.go.com/attractions/disneyland/space-mountain/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-startours", "cat": "rides", "name": "Star Tours – The Adventures Continue", "where": "Disneyland Park · Tomorrowland", "park": "DL", "group": "Disneyland Park · Tomorrowland", "img": "img/r-startours.jpg", "source": "https://commons.wikimedia.org/wiki/File:Star_Tours_Entrance_DLR.jpg", "credit": "Wikimedia Commons — Carterhawk (CC BY-SA 3.0) [Star Tours Entrance DLR.jpg]", "typical": false}, {"id": "r-guardians", "cat": "rides", "name": "Guardians of the Galaxy – Mission: BREAKOUT!", "where": "Disney California Adventure · Avengers Campus", "park": "DCA", "group": "Disney California Adventure · Avengers Campus", "img": "img/r-guardians.jpg", "source": "https://commons.wikimedia.org/wiki/File:Guardians_of_the_Galaxy_Mission_Breakout.jpg", "credit": "Wikimedia Commons [Guardians_of_the_Galaxy_Mission_Breakout.jpg]", "typical": false}, {"id": "r-web", "cat": "rides", "name": "WEB SLINGERS: A Spider-Man Adventure", "where": "Disney California Adventure · Avengers Campus", "park": "DCA", "group": "Disney California Adventure · Avengers Campus", "img": "img/r-web.jpg", "source": "https://disneyland.disney.go.com/attractions/disney-california-adventure/web-slingers-spider-man-adventure/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-luigi", "cat": "rides", "name": "Luigi's Rollickin' Roadsters", "where": "Disney California Adventure · Cars Land", "park": "DCA", "group": "Disney California Adventure · Cars Land", "img": "img/r-luigi.jpg", "source": "https://commons.wikimedia.org/wiki/File:Luigi%27s_Rollickin%27_Roadsters_(28099329900).jpg", "credit": "Wikimedia Commons — HarshLight from San Jose, CA, USA (CC BY 2.0) [Luigi's Rollickin' Roadsters (28099329900).jpg]", "typical": false}, {"id": "r-mater", "cat": "rides", "name": "Mater's Junkyard Jamboree", "where": "Disney California Adventure · Cars Land", "park": "DCA", "group": "Disney California Adventure · Cars Land", "img": "img/r-mater.jpg", "source": "https://commons.wikimedia.org/wiki/File:Maters_Junkyard_Jamboree_ride.jpg", "credit": "Wikimedia Commons [Maters_Junkyard_Jamboree_ride.jpg]", "typical": false}, {"id": "r-racers", "cat": "rides", "name": "Radiator Springs Racers", "where": "Disney California Adventure · Cars Land", "park": "DCA", "group": "Disney California Adventure · Cars Land", "img": "img/r-racers.jpg", "source": "https://commons.wikimedia.org/wiki/File:Radiator_Springs_Racers_at_Cars_Land.jpg", "credit": "Wikimedia Commons [Radiator_Springs_Racers_at_Cars_Land.jpg]", "typical": false}, {"id": "r-incredi", "cat": "rides", "name": "Incredicoaster", "where": "Disney California Adventure · Pixar Pier", "park": "DCA", "group": "Disney California Adventure · Pixar Pier", "img": "img/r-incredi.jpg", "source": "https://disneyland.disney.go.com/attractions/disney-california-adventure/incredicoaster/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-insideout", "cat": "rides", "name": "Inside Out Emotional Whirlwind", "where": "Disney California Adventure · Pixar Pier", "park": "DCA", "group": "Disney California Adventure · Pixar Pier", "img": "img/r-insideout.jpg", "source": "https://commons.wikimedia.org/wiki/File:Inside_Out_Emotional_Whirlwind_in_motion.jpg", "credit": "Wikimedia Commons — Jeremy Thompson (CC BY 2.0) [Inside Out Emotional Whirlwind in motion.jpg]", "typical": false}, {"id": "r-jessie", "cat": "rides", "name": "Jessie's Critter Carousel", "where": "Disney California Adventure · Pixar Pier", "park": "DCA", "group": "Disney California Adventure · Pixar Pier", "img": "img/r-jessie.jpg", "source": "https://disneyland.disney.go.com/attractions/disney-california-adventure/jessies-critter-carousel/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-palaround", "cat": "rides", "name": "Pixar Pal-A-Round", "where": "Disney California Adventure · Pixar Pier", "park": "DCA", "group": "Disney California Adventure · Pixar Pier", "img": "img/r-palaround.jpg", "source": "https://commons.wikimedia.org/wiki/File:Pixar_Pal-A-Round_2019.jpg", "credit": "Wikimedia Commons [Pixar_Pal-A-Round_2019.jpg]", "typical": false}, {"id": "r-toystory", "cat": "rides", "name": "Toy Story Midway Mania!", "where": "Disney California Adventure · Pixar Pier", "park": "DCA", "group": "Disney California Adventure · Pixar Pier", "img": "img/r-toystory.jpg", "source": "https://commons.wikimedia.org/wiki/File:Toy_Story_Midway_Mania.JPG", "credit": "Wikimedia Commons — SolarSurfer (Public domain) [Toy Story Midway Mania.JPG]", "typical": false}, {"id": "r-zephyr", "cat": "rides", "name": "Golden Zephyr", "where": "Disney California Adventure · Paradise Gardens Park", "park": "DCA", "group": "Disney California Adventure · Paradise Gardens Park", "img": "img/r-zephyr.jpg", "source": "https://disneyland.disney.go.com/attractions/disney-california-adventure/golden-zephyr/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-skyschool", "cat": "rides", "name": "Goofy's Sky School", "where": "Disney California Adventure · Paradise Gardens Park", "park": "DCA", "group": "Disney California Adventure · Paradise Gardens Park", "img": "img/r-skyschool.jpg", "source": "https://commons.wikimedia.org/wiki/File:Goofys_Sky_School_entrance.jpg", "credit": "Wikimedia Commons [Goofys_Sky_School_entrance.jpg]", "typical": false}, {"id": "r-jellyfish", "cat": "rides", "name": "Jumpin' Jellyfish", "where": "Disney California Adventure · Paradise Gardens Park", "park": "DCA", "group": "Disney California Adventure · Paradise Gardens Park", "img": "img/r-jellyfish.jpg", "source": "https://disneyland.disney.go.com/attractions/disney-california-adventure/jumpin-jellyfish/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-swings", "cat": "rides", "name": "Silly Symphony Swings", "where": "Disney California Adventure · Paradise Gardens Park", "park": "DCA", "group": "Disney California Adventure · Paradise Gardens Park", "img": "img/r-swings.jpg", "source": "https://disneyland.disney.go.com/attractions/disney-california-adventure/silly-symphony-swings/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-mermaid", "cat": "rides", "name": "The Little Mermaid – Ariel's Undersea Adventure", "where": "Disney California Adventure · Paradise Gardens Park", "park": "DCA", "group": "Disney California Adventure · Paradise Gardens Park", "img": "img/r-mermaid.jpg", "source": "https://commons.wikimedia.org/wiki/File:The_Little_Mermaid_-_Ariels_Undersea_Adventure_entrance.jpg", "credit": "Wikimedia Commons — Anna Fox from San Jose, CA, USA (CC BY 2.0) [The Little Mermaid - Ariels Undersea Adventure entrance.jpg]", "typical": false}, {"id": "r-grizzly", "cat": "rides", "name": "Grizzly River Run", "where": "Disney California Adventure · Grizzly Peak", "park": "DCA", "group": "Disney California Adventure · Grizzly Peak", "img": "img/r-grizzly.jpg", "source": "https://disneyland.disney.go.com/attractions/disney-california-adventure/grizzly-river-run/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-redwood", "cat": "rides", "name": "Redwood Creek Challenge Trail", "where": "Disney California Adventure · Grizzly Peak", "park": "DCA", "group": "Disney California Adventure · Grizzly Peak", "img": "img/r-redwood.jpg", "source": "https://commons.wikimedia.org/wiki/File:Redwood_Creek_Challenge_trail_sign.jpg", "credit": "Wikimedia Commons [Redwood_Creek_Challenge_trail_sign.jpg]", "typical": false}, {"id": "r-soarin", "cat": "rides", "name": "Soarin' Around the World", "where": "Disney California Adventure · Grizzly Peak", "park": "DCA", "group": "Disney California Adventure · Grizzly Peak", "img": "img/r-soarin.jpg", "source": "https://commons.wikimedia.org/wiki/File:Soarin_Over_California_Updated_Entrance_-_July_17th_2015.JPG", "credit": "Wikimedia Commons — KeepingDLRUpdated (CC BY-SA 4.0) [Soarin Over California Updated Entrance - July 17th 2015.JPG]", "typical": false}, {"id": "r-animation", "cat": "rides", "name": "Animation Academy", "where": "Disney California Adventure · Hollywood Land", "park": "DCA", "group": "Disney California Adventure · Hollywood Land", "img": "img/r-animation.jpg", "source": "https://commons.wikimedia.org/wiki/File:Dca_animation_building_exterior.jpg", "credit": "Wikimedia Commons — Carterhawk (CC BY-SA 3.0) [Dca animation building exterior.jpg]", "typical": false}, {"id": "r-clubhouse", "cat": "rides", "name": "Disney Jr. Mickey Mouse Clubhouse Live!", "where": "Disney California Adventure · Hollywood Land", "park": "DCA", "group": "Disney California Adventure · Hollywood Land", "img": "img/r-clubhouse.jpg", "source": "https://disneyland.disney.go.com/entertainment/disney-california-adventure/disney-jr-mickey-mouse-clubhouse-live/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "r-philhar", "cat": "rides", "name": "Mickey's PhilharMagic", "where": "Disney California Adventure · Hollywood Land", "park": "DCA", "group": "Disney California Adventure · Hollywood Land", "img": "img/r-philhar.jpg", "source": "https://mouseinfo.com/2019/04/pictorial-step-inside-disney-california-adventures-new-mickeys-philharmagic/", "credit": "mouseinfo.com", "typical": false}, {"id": "r-monsters", "cat": "rides", "name": "Monsters, Inc. Mike & Sulley to the Rescue!", "where": "Disney California Adventure · Hollywood Land", "park": "DCA", "group": "Disney California Adventure · Hollywood Land", "img": "img/r-monsters.jpg", "source": "https://commons.wikimedia.org/wiki/File:Monsters,_Inc._Mike_%26_Sulley_to_the_Rescue!_(July_2023).jpg", "credit": "Wikimedia Commons — Benoît Prieur (CC0) [Monsters, Inc. Mike & Sulley to the Rescue! (July 2023).jpg]", "typical": false}, {"id": "f-wings", "cat": "food", "name": "Chicken Pot Pie Wings", "where": "Disney California Adventure · Festival booth: A Twist on Tradition", "park": "DCA", "group": "DCA · Festival booth: A Twist on Tradition", "img": "img/f-wings.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-grits", "cat": "food", "name": "Shrimp & Grits", "where": "Disney California Adventure · Festival booth: A Twist on Tradition", "park": "DCA", "group": "DCA · Festival booth: A Twist on Tradition", "img": "img/f-grits.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-twix", "cat": "food", "name": "TWIX Bits Iced Chocolate", "where": "Disney California Adventure · Festival booth: A Twist on Tradition", "park": "DCA", "group": "DCA · Festival booth: A Twist on Tradition", "img": "img/f-twix.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-guavamarg", "cat": "food", "name": "Apple Cider Guava Margarita", "where": "Disney California Adventure · Festival booth: Brews & Bites", "park": "DCA", "group": "DCA · Festival booth: Brews & Bites", "img": "img/f-guavamarg.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-olla", "cat": "food", "name": "Café de Olla Cold Brew", "where": "Disney California Adventure · Festival booth: Brews & Bites", "park": "DCA", "group": "DCA · Festival booth: Brews & Bites", "img": "img/f-olla.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-snowball", "cat": "food", "name": "Chocolate Snowball Blonde Ale", "where": "Disney California Adventure · Festival booth: Brews & Bites", "park": "DCA", "group": "DCA · Festival booth: Brews & Bites", "img": "img/f-snowball.jpg", "source": "https://untappd.com/b/unsung-brewing-co-chocolate-snowball/1863060", "credit": "Untappd check-in (Unsung Brewing Co. — Chocolate Snowball, DCA Festival of Holidays)", "typical": false}, {"id": "f-fundido", "cat": "food", "name": "Chorizo Queso Fundido", "where": "Disney California Adventure · Festival booth: Brews & Bites", "park": "DCA", "group": "DCA · Festival booth: Brews & Bites", "img": "img/f-fundido.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-cocoamac", "cat": "food", "name": "Hot Cocoa Macaron", "where": "Disney California Adventure · Festival booth: Brews & Bites", "park": "DCA", "group": "DCA · Festival booth: Brews & Bites", "img": "img/f-cocoamac.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-flan", "cat": "food", "name": "Red Velvet Cake Flan", "where": "Disney California Adventure · Festival booth: Disney ¡Viva Navidad!", "park": "DCA", "group": "DCA · Festival booth: Disney ¡Viva Navidad!", "img": "img/f-flan.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-adobo", "cat": "food", "name": "Braised Pork Belly Adobo", "where": "Disney California Adventure · Festival booth: Favorite Things", "park": "DCA", "group": "DCA · Festival booth: Favorite Things", "img": "img/f-adobo.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-churroale", "cat": "food", "name": "Churro Ale", "where": "Disney California Adventure · Festival booth: Favorite Things", "park": "DCA", "group": "DCA · Festival booth: Favorite Things", "img": "img/f-churroale.jpg", "source": "https://untappd.com/b/left-coast-brewing-co-churro-ale/7678655", "credit": "Untappd check-in (Left Coast Brewing Co. — Churro Ale, DCA Festival of Holidays)", "typical": false}, {"id": "f-butteredrum", "cat": "food", "name": "Maple Hazelnut Hot Buttered Rum", "where": "Disney California Adventure · Festival booth: Favorite Things", "park": "DCA", "group": "DCA · Festival booth: Favorite Things", "img": "img/f-butteredrum.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-santacocoa", "cat": "food", "name": "Santa Milk & Cookies Hot Cocoa", "where": "Disney California Adventure · Festival booth: Favorite Things", "park": "DCA", "group": "DCA · Festival booth: Favorite Things", "img": "img/f-santacocoa.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-nectarine", "cat": "food", "name": "3 on the Tree Nectarine Blonde Ale", "where": "Disney California Adventure · Festival booth: Grandma's Recipes", "park": "DCA", "group": "DCA · Festival booth: Grandma's Recipes", "img": "img/f-nectarine.jpg", "source": "https://untappd.com/b/bottle-logic-brewing-3-on-the-tree/4659035", "credit": "Untappd check-in (Bottle Logic Brewing — 3 On the Tree, DCA Festival of Holidays)", "typical": false}, {"id": "f-paloma", "cat": "food", "name": "Berry Pomegranate Paloma", "where": "Disney California Adventure · Festival booth: Grandma's Recipes", "park": "DCA", "group": "DCA · Festival booth: Grandma's Recipes", "img": "img/f-paloma.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-pecanpie", "cat": "food", "name": "Sweet Potato Pecan Pie", "where": "Disney California Adventure · Festival booth: Grandma's Recipes", "park": "DCA", "group": "DCA · Festival booth: Grandma's Recipes", "img": "img/f-pecanpie.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-tamale", "cat": "food", "name": "Turkey Tamale", "where": "Disney California Adventure · Festival booth: Grandma's Recipes", "park": "DCA", "group": "DCA · Festival booth: Grandma's Recipes", "img": "img/f-tamale.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-limemarg", "cat": "food", "name": "Cran-Merry Lime Margarita", "where": "Disney California Adventure · Festival booth: Holiday Duets", "park": "DCA", "group": "DCA · Festival booth: Holiday Duets", "img": "img/f-limemarg.jpg", "source": "https://wdwnt.com/2026/11/review-all-food-beverages-available-for-2026-festival-of-holidays-at-disney-california-adventure/", "credit": "WDWNT", "typical": false}, {"id": "f-duetmac", "cat": "food", "name": "Duet of Mac & Cheese", "where": "Disney California Adventure · Festival booth: Holiday Duets", "park": "DCA", "group": "DCA · Festival booth: Holiday Duets", "img": "img/f-duetmac.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-onionmac", "cat": "food", "name": "French Onion Mac & Cheese", "where": "Disney California Adventure · Festival booth: Holiday Duets", "park": "DCA", "group": "DCA · Festival booth: Holiday Duets", "img": "img/f-onionmac.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-brisketmac", "cat": "food", "name": "Holiday Brisket Mac & Cheese", "where": "Disney California Adventure · Festival booth: Holiday Duets", "park": "DCA", "group": "DCA · Festival booth: Holiday Duets", "img": "img/f-brisketmac.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-punch", "cat": "food", "name": "Merry Berry Holiday Punch", "where": "Disney California Adventure · Festival booth: Holiday Duets", "park": "DCA", "group": "DCA · Festival booth: Holiday Duets", "img": "img/f-punch.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-pbjtart", "cat": "food", "name": "Cookie Butter & Jelly Cheesecake Tart", "where": "Disney California Adventure · Festival booth: Merry Mashups", "park": "DCA", "group": "DCA · Festival booth: Merry Mashups", "img": "img/f-pbjtart.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-mule", "cat": "food", "name": "Cran-Blackberry Mule", "where": "Disney California Adventure · Festival booth: Merry Mashups", "park": "DCA", "group": "DCA · Festival booth: Merry Mashups", "img": "img/f-mule.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-wellington", "cat": "food", "name": "Reimagined Beef Wellington", "where": "Disney California Adventure · Festival booth: Merry Mashups", "park": "DCA", "group": "DCA · Festival booth: Merry Mashups", "img": "img/f-wellington.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-whiterussian", "cat": "food", "name": "Salted Caramel Brownie White Russian", "where": "Disney California Adventure · Festival booth: Merry Mashups", "park": "DCA", "group": "DCA · Festival booth: Merry Mashups", "img": "img/f-whiterussian.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-torta", "cat": "food", "name": "Chilaquiles Carnitas Torta", "where": "Disney California Adventure · Paradise Garden Grill", "park": "DCA", "group": "DCA · Festival of Holidays (Paradise Garden Grill)", "img": "img/f-torta.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-sourdough", "cat": "food", "name": "Candy Cane Sourdough Bread", "where": "Aunt Cass Café, Disney California Adventure · Holiday menu: San Fransokyo Square", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-sourdough.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-breadpudding", "cat": "food", "name": "Caramel Apple Bread Pudding", "where": "Aunt Cass Café, Disney California Adventure · Holiday menu: San Fransokyo Square", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-breadpudding.jpg", "source": "https://wdwnt.com/2025/09/aunt-cass-cafe-halloween-2025-reviews-dca/", "credit": "WDWNT", "typical": false}, {"id": "f-potpiesoup", "cat": "food", "name": "Chicken Pot Pie Soup", "where": "Aunt Cass Café, Disney California Adventure · Holiday menu: San Fransokyo Square", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-potpiesoup.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-friedcookies", "cat": "food", "name": "“Don't Forget the Milk & Cookies” Fried Cookies", "where": "Award Wieners / Hollywood Land, Disney California Adventure · Holiday menu", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-friedcookies.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-porkfries", "cat": "food", "name": "Loaded Pulled Pork Fries", "where": "Award Wieners, Disney California Adventure · Holiday menu: Hollywood Land", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-porkfries.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-trifle", "cat": "food", "name": "Cookie Butter Trifle", "where": "Boardwalk Pizza & Pasta, Disney California Adventure · Holiday menu: Paradise Gardens", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-trifle.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-pizza", "cat": "food", "name": "Italian Sausage Pesto Pizza", "where": "Boardwalk Pizza & Pasta, Disney California Adventure · Holiday menu: Paradise Gardens", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-pizza.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-horchata", "cat": "food", "name": "Chocolate Horchata", "where": "Cappuccino Cart, Disney California Adventure · Holiday menu: San Fransokyo Square", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-horchata.jpg", "source": "https://mymillennialkitchen.com/salted-chocolate-horchata/", "credit": "My Millennial Kitchen", "typical": true}, {"id": "f-gingercocoa", "cat": "food", "name": "Gingerbread Hot Chocolate", "where": "Cappuccino Cart, Disney California Adventure · Holiday menu: San Fransokyo Square", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-gingercocoa.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-wafflemac", "cat": "food", "name": "Mickey-shaped Waffle Macaron", "where": "Cappuccino Cart, Disney California Adventure · Holiday menu: San Fransokyo Square", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-wafflemac.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-cheesechurro", "cat": "food", "name": "Caramel Cheesecake Churro", "where": "Churro Cart, Disney California Adventure · Holiday menu", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-cheesechurro.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-icebar", "cat": "food", "name": "Holiday Mickey Ice Cream Bar", "where": "Clarabelle's, Disney California Adventure · Holiday menu: Buena Vista Street", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-icebar.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-corndogcastle", "cat": "food", "name": "Corn Dog Castle", "where": "Corn Dog Castle, Paradise Gardens Park · Disney California Adventure", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-corndogcastle.jpg", "source": "https://disneyland.disney.go.com/dining/disney-california-adventure/corn-dog-castle/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "f-snowymatcha", "cat": "food", "name": "Snowy Matcha Foam Iced Coffee", "where": "Cozy Cone Motel 1, Disney California Adventure · Holiday menu: Cars Land", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-snowymatcha.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-matchabaileys", "cat": "food", "name": "Vietnamese Coffee-Matcha Cocktail", "where": "Cozy Cone Motel 1, Disney California Adventure · Holiday menu: Cars Land", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-matchabaileys.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-treecone", "cat": "food", "name": "Cars-mas Tree Cone", "where": "Cozy Cone Motel 2, Disney California Adventure · Holiday menu: Cars Land", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-treecone.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-junkcone", "cat": "food", "name": "Jerry's Junk Truck Cone", "where": "Cozy Cone Motel 3, Disney California Adventure · Holiday menu: Cars Land", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-junkcone.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-michelada", "cat": "food", "name": "Strawberry Michelada", "where": "Cozy Cone Motel, Disney California Adventure · Holiday menu: Cars Land", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-michelada.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-pomcocktail", "cat": "food", "name": "Spiced Pomegranate Cocktail", "where": "Hollywood Lounge, Disney California Adventure · Holiday menu: Hollywood Land", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-pomcocktail.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-arrozdonut", "cat": "food", "name": "Arroz Con Leche Donut", "where": "Lamplight Lounge, Disney California Adventure · Holiday menu: Pixar Pier", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-arrozdonut.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-lampcocktail", "cat": "food", "name": "Holiday Cocktail", "where": "Lamplight Lounge, Disney California Adventure · Holiday menu: Pixar Pier", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-lampcocktail.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-steakfrites", "cat": "food", "name": "Steak Frites", "where": "Lamplight Lounge, Disney California Adventure · Holiday menu: Pixar Pier", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-steakfrites.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-orangechicken", "cat": "food", "name": "Orange Chicken Rice Bowl", "where": "Lucky Fortune Cookery, Disney California Adventure · Holiday menu: San Fransokyo Square", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-orangechicken.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-baymax", "cat": "food", "name": "Santa Baymax Macaron", "where": "Lucky Fortune Cookery, Disney California Adventure · Holiday menu: San Fransokyo Square", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-baymax.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-ube", "cat": "food", "name": "Three Milk Ube Tea", "where": "Lucky Fortune Cookery, Disney California Adventure · Holiday menu: San Fransokyo Square", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-ube.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-cottoncandy", "cat": "food", "name": "Cherry Cotton Candy", "where": "Outdoor carts, Disney California Adventure · Holiday menu: Pixar Pier, Paradise Gardens, Grizzly Peak", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-cottoncandy.jpg", "source": "https://insidethemagic.net/2020/01/cherry-cotton-candy-disneyland-kc1/", "credit": "Inside the Magic", "typical": false}, {"id": "f-turkeyleg", "cat": "food", "name": "Honey-glazed Turkey Leg", "where": "Poultry Palace, Disney California Adventure · Holiday menu: Pixar Pier", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-turkeyleg.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-frenchdip", "cat": "food", "name": "French Dip Grilled Cheese", "where": "Pym Test Kitchen, Disney California Adventure · Holiday menu: Avengers Campus", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-frenchdip.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-matchalatte", "cat": "food", "name": "Strawberry Matcha Latte", "where": "Pym Test Kitchen, Disney California Adventure · Holiday menu: Avengers Campus", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-matchalatte.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-matcharum", "cat": "food", "name": "Strawberry Matcha Rum Cocktail", "where": "Pym Test Kitchen, Disney California Adventure · Holiday menu: Avengers Campus", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-matcharum.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-pearmule", "cat": "food", "name": "Cinnamon Pear Mule", "where": "San Fransokyo Square, Disney California Adventure · Holiday menu", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-pearmule.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-cider", "cat": "food", "name": "Hot Blueberry Apple Cider", "where": "San Fransokyo Square, Disney California Adventure · Holiday menu", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-cider.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-sunset", "cat": "food", "name": "Sunset Agua Fresca", "where": "San Fransokyo Square, Disney California Adventure · Holiday menu", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-sunset.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-elfshake", "cat": "food", "name": "Mickey Elf Shake", "where": "Schmoozies!, Disney California Adventure · Holiday menu: Hollywood Land", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-elfshake.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-waffles", "cat": "food", "name": "Pumpkin Spice Mickey-shaped Waffles", "where": "Schmoozies!, Disney California Adventure · Holiday menu: Hollywood Land", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-waffles.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-strips", "cat": "food", "name": "Holiday Pineapple-Honey Glazed Chicken Strips", "where": "Smokejumpers Grill, Disney California Adventure · Holiday menu: Grizzly Peak", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-strips.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-burrito", "cat": "food", "name": "Holiday Leftover Burrito", "where": "Studio Catering Co., Disney California Adventure · Holiday menu: Hollywood Land", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-burrito.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-brisket", "cat": "food", "name": "Southern Holiday Brisket Tacos", "where": "Studio Catering Co., Disney California Adventure · Holiday menu: Hollywood Land", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-brisket.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-lavacake", "cat": "food", "name": "Salted Caramel Chocolate Cake", "where": "Terran Treats, Disney California Adventure · Holiday menu: Avengers Campus", "park": "DCA", "group": "Disney California Adventure · 2026 Holiday Menu", "img": "img/f-lavacake.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-disney-festival-of-holidays/", "credit": "Disney Parks Blog (2026 Festival of Holidays Foodie Guide)", "typical": false}, {"id": "f-carthay", "cat": "food", "name": "Carthay Circle Lounge cocktails", "where": "Carthay Circle, Disney California Adventure · Classics, year-round", "park": "DCA", "group": "Disney California Adventure · Classics (Year-Round)", "img": "img/f-carthay.jpg", "source": "https://commons.wikimedia.org/wiki/File:Beverages_at_Carthay_Circle_(27194585524).jpg", "credit": "Wikimedia Commons — Sam Howzit (CC BY 2.0) [Beverages at Carthay Circle (27194585524).jpg]", "typical": false}, {"id": "f-chilicone", "cat": "food", "name": "Chili Cone Queso", "where": "Cozy Cone 3, Disney California Adventure · Classics, year-round", "park": "DCA", "group": "Disney California Adventure · Classics (Year-Round)", "img": "img/f-chilicone.jpg", "source": "https://parkeats.app/food/chili-cone-queso-disneylanddca/", "credit": "ParkEats", "typical": false}, {"id": "f-ghirardelli", "cat": "food", "name": "Ghirardelli sundae", "where": "Ghirardelli, San Fransokyo Square, Disney California Adventure · Classics, year-round", "park": "DCA", "group": "Disney California Adventure · Classics (Year-Round)", "img": "img/f-ghirardelli.jpg", "source": "https://commons.wikimedia.org/wiki/File:Birthday_Brunch.jpg", "credit": "Wikimedia Commons — HarshLight (CC BY 2.0) [Birthday Brunch.jpg]", "typical": false}, {"id": "f-lobsternachos", "cat": "food", "name": "Lobster Nachos", "where": "Lamplight Lounge, Disney California Adventure · Classics, year-round", "park": "DCA", "group": "Disney California Adventure · Classics (Year-Round)", "img": "img/f-lobsternachos.jpg", "source": "https://wdwnt.com/2021/03/photos-lamplight-lounge-reopens-for-a-touch-of-disney-event-at-disney-california-adventure-collectable-coins-available/", "credit": "WDWNT", "typical": false}, {"id": "f-numnum", "cat": "food", "name": "Jack-Jack Cookie Num Num", "where": "Pixar Pier, Disney California Adventure · Classics, year-round", "park": "DCA", "group": "Disney California Adventure · Classics (Year-Round)", "img": "img/f-numnum.jpg", "source": "https://wdwnt.com/2018/06/review-jack-jack-cookie-num-nums-is-the-best-attraction-in-pixar-pier-at-disney-california-adventure/", "credit": "WDWNT", "typical": false}, {"id": "f-pymchicken", "cat": "food", "name": "Not So Little Chicken Sandwich", "where": "Pym Test Kitchen, Disney California Adventure · Classics, year-round", "park": "DCA", "group": "Disney California Adventure · Classics (Year-Round)", "img": "img/f-pymchicken.jpg", "source": "https://wdwnt.com/2021/06/review-we-tried-the-dinner-menu-from-pym-test-kitchen-in-avengers-campus-at-disney-california-adventure/", "credit": "WDWNT", "typical": false}, {"id": "f-alienmac", "cat": "food", "name": "Alien Reindeer Macarooooon", "where": "Alien Pizza Planet, Disneyland Park · Holiday menu: Tomorrowland", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-alienmac.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-heatwave", "cat": "food", "name": "Heatwave Pizza Slice", "where": "Alien Pizza Planet, Disneyland Park · Holiday menu: Tomorrowland", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-heatwave.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-blushpasta", "cat": "food", "name": "Spicy Blush Pasta", "where": "Alien Pizza Planet, Disneyland Park · Holiday menu: Tomorrowland", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-blushpasta.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-vietcoffee", "cat": "food", "name": "Vietnamese Iced Coffee", "where": "Bengal Barbecue, Disneyland Park · Holiday menu: Adventureland", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-vietcoffee.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-steakdinner", "cat": "food", "name": "Holiday Dinner Special", "where": "Carnation Cafe / Cafe Orleans, Disneyland Park · Holiday menu", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-steakdinner.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-eggnogof", "cat": "food", "name": "Eggnog Old Fashioned", "where": "Carnation Cafe, Disneyland Park · Holiday menu: Main Street, U.S.A.", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-eggnogof.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-applepiedip", "cat": "food", "name": "Apple Pie Dip", "where": "Churros near Town Square, Disneyland Park · Holiday menu: Main Street, U.S.A.", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-applepiedip.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-crandip", "cat": "food", "name": "Cranberry Cream Cheese Dip", "where": "Churros, Disneyland Park · Holiday menu: Fantasyland", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-crandip.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-cocoadip", "cat": "food", "name": "Enchanted Holiday Cocoa Dip", "where": "Churros, Disneyland Park · Holiday menu: Fantasyland", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-cocoadip.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-pumpkinlatte", "cat": "food", "name": "Grizzly Pumpkin Cold Brew Latte", "where": "Disneyland Park · Holiday menu", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-pumpkinlatte.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-appletea", "cat": "food", "name": "Warm Spiced Apple Tea", "where": "Disneyland Park · Holiday menu", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-appletea.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-lychee", "cat": "food", "name": "Lychee-Strawberry Green Tea", "where": "Disneyland Park · Holiday menu: Main Street, U.S.A.", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-lychee.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-puff", "cat": "food", "name": "Matterhorn Puff", "where": "Edelweiss Snacks, Disneyland Park · Holiday menu: Fantasyland", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-puff.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-parfait", "cat": "food", "name": "Holiday Parfait", "where": "Galactic Grill, Disneyland Park · Holiday menu: Tomorrowland", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-parfait.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-cranchicken", "cat": "food", "name": "Merry Cranberry Crispy Chicken Sandwich", "where": "Galactic Grill, Disneyland Park · Holiday menu: Tomorrowland", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-cranchicken.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-steakburger", "cat": "food", "name": "Steakhouse Burger", "where": "Galactic Grill, Disneyland Park · Holiday menu: Tomorrowland", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-steakburger.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-pepsundae", "cat": "food", "name": "Peppermint Holiday Sundae", "where": "Gibson Girl Ice Cream Parlor, Disneyland Park · Holiday menu: Main Street, U.S.A.", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-pepsundae.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-gingercookies", "cat": "food", "name": "Gingerbread Cookies", "where": "Harbour Galley, Disneyland Park · Holiday menu: New Orleans Square", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-gingercookies.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-handtart", "cat": "food", "name": "Churro Hand Tart", "where": "Jolly Holiday Bakery Cafe, Disneyland Park · Holiday menu: Main Street, U.S.A.", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-handtart.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-macaroon", "cat": "food", "name": "Holiday Matterhorn Macaroon", "where": "Jolly Holiday Bakery Cafe, Disneyland Park · Holiday menu: Main Street, U.S.A.", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-macaroon.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-baconroll", "cat": "food", "name": "Maple-Bacon Cinnamon Roll", "where": "Jolly Holiday Bakery Cafe, Disneyland Park · Holiday menu: Main Street, U.S.A.", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-baconroll.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-gingermickey", "cat": "food", "name": "Mickey Gingerbread", "where": "Jolly Holiday Bakery Cafe, Disneyland Park · Holiday menu: Main Street, U.S.A.", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-gingermickey.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-treemac", "cat": "food", "name": "Milk and Cookies Tree-shaped Macaron", "where": "Jolly Holiday Bakery Cafe, Disneyland Park · Holiday menu: Main Street, U.S.A.", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-treemac.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-pepmocha", "cat": "food", "name": "Peppermint Mocha Cold Brew", "where": "Jolly Holiday Bakery Cafe, Disneyland Park · Holiday menu: Main Street, U.S.A.", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-pepmocha.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-hoagie", "cat": "food", "name": "Roast Beef and Cheddar Hoagie", "where": "Jolly Holiday Bakery Cafe, Disneyland Park · Holiday menu: Main Street, U.S.A.", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-hoagie.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-smores", "cat": "food", "name": "S'mores Cheesecake", "where": "Jolly Holiday Bakery Cafe, Disneyland Park · Holiday menu: Main Street, U.S.A.", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-smores.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-toffeebundt", "cat": "food", "name": "Sticky Toffee Bundt Cake", "where": "Jolly Holiday Bakery Cafe, Disneyland Park · Holiday menu: Main Street, U.S.A.", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-toffeebundt.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-thanksmas", "cat": "food", "name": "Thanks-mas Sandwich", "where": "Jolly Holiday Bakery Cafe, Disneyland Park · Holiday menu: Main Street, U.S.A.", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-thanksmas.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-turkeysoup", "cat": "food", "name": "Turkey Pot Pie Soup", "where": "Jolly Holiday Bakery Cafe, Disneyland Park · Holiday menu: Main Street, U.S.A.", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-turkeysoup.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-chilidog", "cat": "food", "name": "Spicy Chili-Cheese Corn Dog", "where": "Little Red Wagon / Refreshment Corner, Disneyland Park · Holiday menu: Main Street, U.S.A.", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-chilidog.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-gingercake", "cat": "food", "name": "Gingerbread Cake", "where": "Plaza Inn, Disneyland Park · Holiday menu: Main Street, U.S.A.", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-gingercake.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-hotchoccafe", "cat": "food", "name": "Hot Chocolate Cafe", "where": "Rancho del Zocalo Restaurante, Disneyland Park · Holiday menu: Frontierland", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-hotchoccafe.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-pozole", "cat": "food", "name": "Pozole", "where": "Rancho del Zocalo Restaurante, Disneyland Park · Holiday menu: Frontierland", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-pozole.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-xmasstuff", "cat": "food", "name": "Christmas Stuff", "where": "Red Rose Taverne, Disneyland Park · Holiday menu: Fantasyland", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-xmasstuff.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-frenchtoastbrew", "cat": "food", "name": "French Toast Cold Brew", "where": "Red Rose Taverne, Disneyland Park · Holiday menu: Fantasyland", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-frenchtoastbrew.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-smoreshc", "cat": "food", "name": "Peppermint S'mores Hot Chocolate", "where": "Red Rose Taverne, Disneyland Park · Holiday menu: Fantasyland", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-smoreshc.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-mintcake", "cat": "food", "name": "Chocolate Mint Cake", "where": "River Belle Terrace, Disneyland Park · Holiday menu: Frontierland", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-mintcake.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-maplebrew", "cat": "food", "name": "Brown Butter Maple Cold Brew", "where": "Royal Street Veranda, Disneyland Park · Holiday menu: New Orleans Square", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-maplebrew.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-chilifries", "cat": "food", "name": "Chili-Cheese Fries", "where": "Stage Door Café, Disneyland Park · Holiday menu: Frontierland", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-chilifries.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-miso", "cat": "food", "name": "Miso Soup", "where": "The Tropical Hideaway, Disneyland Park · Holiday menu: Adventureland, Frontierland, New Orleans Square", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-miso.jpg", "source": "https://parkeats.app/food/miso-soup-disneylanddca/", "credit": "ParkEats", "typical": false}, {"id": "f-dolecone", "cat": "food", "name": "DOLE Whip Cone", "where": "Tiki Juice Bar, Disneyland Park · Holiday menu: Adventureland", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-dolecone.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-toffeepretzel", "cat": "food", "name": "Toffee Pretzel", "where": "Tomorrowland / Refreshment Corner, Disneyland Park · Holiday menu", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-toffeepretzel.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-phillypotato", "cat": "food", "name": "Philly Cheese Potato", "where": "Troubadour Tavern, Disneyland Park · Holiday menu: Fantasyland", "park": "DL", "group": "Disneyland Park · 2026 Holiday Menu", "img": "img/f-phillypotato.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-skewers", "cat": "food", "name": "Bengal Barbecue skewers", "where": "Bengal Barbecue, Disneyland Park · Classics, year-round", "park": "DL", "group": "Disneyland Park · Classics (Year-Round)", "img": "img/f-skewers.jpg", "source": "https://www.disneytouristblog.com/bengal-barbecue-review/", "credit": "Disney Tourist Blog", "typical": false}, {"id": "f-bluebayou", "cat": "food", "name": "Blue Bayou Restaurant", "where": "Blue Bayou, New Orleans Square · Disneyland Park", "park": "DL", "group": "Disneyland Park · Classics (Year-Round)", "img": "img/f-bluebayou.jpg", "source": "https://disneyland.disney.go.com/dining/disneyland/blue-bayou-restaurant/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "f-montecristo", "cat": "food", "name": "Monte Cristo Sandwich", "where": "Cafe Orleans / Blue Bayou, New Orleans Square · Disneyland Park", "park": "DL", "group": "Disneyland Park · Classics (Year-Round)", "img": "img/f-montecristo.jpg", "source": "https://disneyland.disney.go.com/dining/disneyland/cafe-orleans/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "f-pommes", "cat": "food", "name": "Pommes frites", "where": "Cafe Orleans, Disneyland Park · Classics, year-round", "park": "DL", "group": "Disneyland Park · Classics (Year-Round)", "img": "img/f-pommes.jpg", "source": "https://wdwnt.com/2018/01/review-another-look-cafe-orleans-new-menu-disneyland-park/", "credit": "WDWNT", "typical": false}, {"id": "f-rosemac", "cat": "food", "name": "Raspberry Rose Mickey Macaron", "where": "Jolly Holiday Bakery, Disneyland Park · Classics, year-round", "park": "DL", "group": "Disneyland Park · Classics (Year-Round)", "img": "img/f-rosemac.jpg", "source": "https://commons.wikimedia.org/wiki/File:Mickey_Macaron_(29136492081).jpg", "credit": "Wikimedia Commons — HarshLight from San Jose, CA, USA (CC BY 2.0) [Mickey Macaron (29136492081).jpg]", "typical": false}, {"id": "f-corndog", "cat": "food", "name": "Hand-Dipped Corn Dog", "where": "Little Red Wagon, Main Street, U.S.A. · Disneyland Park", "park": "DL", "group": "Disneyland Park · Classics (Year-Round)", "img": "img/f-corndog.jpg", "source": "https://commons.wikimedia.org/wiki/File%3A2013-09-26_12.33.57.jpg", "credit": "Wikimedia Commons — pattyonflickr (CC BY 2.0) [2013-09-26 12.33.57.jpg]", "typical": false}, {"id": "f-bluemilk", "cat": "food", "name": "Blue Milk", "where": "Milk Stand, Galaxy's Edge, Disneyland Park · Classics, year-round", "park": "DL", "group": "Disneyland Park · Classics (Year-Round)", "img": "img/f-bluemilk.jpg", "source": "https://touringplans.com/blog/blue-milk-first-taste-at-galaxys-edge/", "credit": "TouringPlans", "typical": false}, {"id": "f-beignets", "cat": "food", "name": "Mickey beignets and a mint julep", "where": "Mint Julep Bar, Disneyland Park · Classics, year-round", "park": "DL", "group": "Disneyland Park · Classics (Year-Round)", "img": "img/f-beignets.jpg", "source": "https://wdwnt.com/2025/05/review-new-summertime-menu-items-at-the-mint-julep-bar-in-disneyland-park/", "credit": "WDWNT", "typical": false}, {"id": "f-friedchicken", "cat": "food", "name": "Fried chicken", "where": "Plaza Inn, Disneyland Park · Classics, year-round", "park": "DL", "group": "Disneyland Park · Classics (Year-Round)", "img": "img/f-friedchicken.jpg", "source": "https://commons.wikimedia.org/wiki/File:Fried_Chicken_(29427907696).jpg", "credit": "Wikimedia Commons — HarshLight from San Jose, CA, USA (CC BY 2.0) [Fried Chicken (29427907696).jpg]", "typical": false}, {"id": "f-ronto", "cat": "food", "name": "Ronto Wrap", "where": "Ronto Roasters, Galaxy's Edge, Disneyland Park · Classics, year-round", "park": "DL", "group": "Disneyland Park · Classics (Year-Round)", "img": "img/f-ronto.jpg", "source": "https://wdwnt.com/2019/05/review-lunch-dinner-offerings-at-ronto-roasters-at-star-wars-galaxys-edge/", "credit": "WDWNT", "typical": false}, {"id": "f-chowder", "cat": "food", "name": "Clam Chowder Bread Bowl", "where": "Royal Street Veranda / Harbour Galley, New Orleans Square · Disneyland Park", "park": "DL", "group": "Disneyland Park · Classics (Year-Round)", "img": "img/f-chowder.jpg", "source": "https://disneyland.disney.go.com/dining/disneyland/royal-street-veranda/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "f-dolewhip", "cat": "food", "name": "DOLE Whip", "where": "Tiki Juice Bar / Tropical Hideaway, Adventureland · Disneyland Park", "park": "DL", "group": "Disneyland Park · Classics (Year-Round)", "img": "img/f-dolewhip.jpg", "source": "https://commons.wikimedia.org/wiki/File:Dole_Whip_Float_Disneyland_2014.jpg", "credit": "Wikimedia Commons — Patrick Pelletier (CC BY-SA 4.0) [Dole Whip Float Disneyland 2014.jpg]", "typical": false}, {"id": "f-caramelapple", "cat": "food", "name": "Santa Mickey Caramel Apple", "where": "Candy Palace / Trolley Treats · Resort hotels & candy shops", "park": "Resort", "group": "Resort Hotels & Candy Shops", "img": "img/f-caramelapple.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "f-sugarplum", "cat": "food", "name": "Sugar Plum Cocktail", "where": "Craftsman Bar, Grand Californian, Resort hotels / both parks · Hotels and candy shops", "park": "Resort", "group": "Resort Hotels & Candy Shops", "img": "img/f-sugarplum.jpg", "source": "https://burrataandbubbles.com/sugar-plum-fairy-martini/", "credit": "Burrata and Bubbles", "typical": true}, {"id": "f-tradersams", "cat": "food", "name": "Trader Sam's Enchanted Tiki Bar", "where": "Disneyland Hotel · Resort Hotels", "park": "Resort", "group": "Resort Hotels & Candy Shops", "img": "img/f-tradersams.jpg", "source": "https://disneyland.disney.go.com/dining/disneyland-hotel/trader-sams/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "f-santapop", "cat": "food", "name": "Jumbo Santa Cake Pop", "where": "Grand Californian / Candy Palace · Resort hotels & candy shops", "park": "Resort", "group": "Resort Hotels & Candy Shops", "img": "img/f-santapop.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "s-parade", "cat": "shows", "name": "A Christmas Fantasy Parade", "where": "Disneyland Park · Daytime", "park": "DL", "group": "Disneyland Park · Daytime", "img": "img/s-parade.jpg", "source": "https://disneyparksblog.com/dlr/guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Guide)", "typical": false}, {"id": "s-dickens", "cat": "shows", "name": "Dickens Yuletide Band", "where": "Disneyland Park · Daytime", "park": "DL", "group": "Disneyland Park · Daytime", "img": "img/s-dickens.jpg", "source": "https://mickeyblog.com/2025/11/25/the-dickens-yuletide-band-brings-festive-favorites-to-main-street-u-s-a/", "credit": "MickeyBlog", "typical": false}, {"id": "s-dlband", "cat": "shows", "name": "Disneyland Band", "where": "Disneyland Park · Daytime", "park": "DL", "group": "Disneyland Park · Daytime", "img": "img/s-dlband.jpg", "source": "https://wdwnt.com/2021/06/photos-video-the-disneyland-band-marches-down-main-street-u-s-a-once-again/", "credit": "WDWNT", "typical": false}, {"id": "s-santatoon", "cat": "shows", "name": "Santa Claus at the Trolley Barn", "where": "Disneyland Park · Mickey's Toontown · Daytime", "park": "DL", "group": "Disneyland Park · Mickey's Toontown · Daytime", "img": "img/s-santatoon.jpg", "source": "https://disneyparksblog.com/dlr/guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Guide)", "typical": false}, {"id": "s-fireworks", "cat": "shows", "name": "\"Believe... In Holiday Magic\" Fireworks", "where": "Disneyland Park · After dark", "park": "DL", "group": "Disneyland Park · After dark", "img": "img/s-fireworks.jpg", "source": "https://disneyparksblog.com/dlr/guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Guide)", "typical": false}, {"id": "s-swclock", "cat": "shows", "name": "\"it's a small world\" Holiday Clock Projection", "where": "Disneyland Park · After dark", "park": "DL", "group": "Disneyland Park · After dark", "img": "img/s-swclock.jpg", "source": "https://disneyparksblog.com/dlr/guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Guide)", "typical": false}, {"id": "s-swlight", "cat": "shows", "name": "\"it's a small world\" Holiday Lighting", "where": "Disneyland Park · After dark", "park": "DL", "group": "Disneyland Park · After dark", "img": "img/s-swlight.jpg", "source": "https://disneyparksblog.com/dlr/guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Guide)", "typical": false}, {"id": "s-danceparty", "cat": "shows", "name": "Disney Holiday Dance Party", "where": "Disneyland Park · After dark", "park": "DL", "group": "Disneyland Park · After dark", "img": "img/s-danceparty.jpg", "source": "https://mouseinfo.com/2025/11/guide-disney-holiday-dance-party-for-2025-disneyholidays-at-disneyland/", "credit": "mouseinfo.com", "typical": false}, {"id": "s-treelight", "cat": "shows", "name": "Main Street Christmas Tree Lighting", "where": "Disneyland Park · After dark", "park": "DL", "group": "Disneyland Park · After dark", "img": "img/s-treelight.jpg", "source": "https://disneyparksblog.com/dlr/guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Guide)", "typical": false}, {"id": "s-shadows", "cat": "shows", "name": "Shadows of Memory: A Skywalker Saga", "where": "Disneyland Park · After dark", "park": "DL", "group": "Disneyland Park · After dark", "img": "img/s-shadows.jpg", "source": "https://disneyland.disney.go.com/entertainment/disneyland/shadows-of-memory-skywalker-saga/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "s-tapestry", "cat": "shows", "name": "Tapestry of Happiness", "where": "Disneyland Park · After dark", "park": "DL", "group": "Disneyland Park · After dark", "img": "img/s-tapestry.jpg", "source": "https://disneyland.disney.go.com/entertainment/disneyland/tapestry-of-happiness/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "s-castle", "cat": "shows", "name": "Wintertime Enchantment at Sleeping Beauty's Winter Castle", "where": "Disneyland Park · After dark", "park": "DL", "group": "Disneyland Park · After dark", "img": "img/s-castle.jpg", "source": "https://disneyparksblog.com/dlr/guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Guide)", "typical": false}, {"id": "s-mariachi", "cat": "shows", "name": "A Musical Christmas with Mariachi Alegría & Miguel", "where": "Disney California Adventure · Daytime", "park": "DCA", "group": "Disney California Adventure · Daytime", "img": "img/s-mariachi.jpg", "source": "https://disneyparksblog.com/dlr/guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Guide)", "typical": false}, {"id": "s-vivanavidad", "cat": "shows", "name": "Disney ¡Viva Navidad! Street Party", "where": "Disney California Adventure · Daytime", "park": "DCA", "group": "Disney California Adventure · Daytime", "img": "img/s-vivanavidad.jpg", "source": "https://disneyparksblog.com/dlr/guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Guide)", "typical": false}, {"id": "s-drummers", "cat": "shows", "name": "Holiday Toy Drummers", "where": "Disney California Adventure · Daytime", "park": "DCA", "group": "Disney California Adventure · Daytime", "img": "img/s-drummers.jpg", "source": "https://disneyparksblog.com/dlr/guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Guide)", "typical": false}, {"id": "s-happyholidays", "cat": "shows", "name": "Mickey's Happy Holidays! Cavalcade", "where": "Disney California Adventure · Daytime", "park": "DCA", "group": "Disney California Adventure · Daytime", "img": "img/s-happyholidays.jpg", "source": "https://disneyparksblog.com/dlr/guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Guide)", "typical": false}, {"id": "s-mirabel", "cat": "shows", "name": "Mirabel's Gifts of the Season", "where": "Disney California Adventure · Daytime", "park": "DCA", "group": "Disney California Adventure · Daytime", "img": "img/s-mirabel.jpg", "source": "https://disneyland.disney.go.com/en-ca/entertainment/disney-california-adventure/mirabels-gifts-of-the-season-show/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "s-santaredwood", "cat": "shows", "name": "Santa at Redwood Creek Challenge Trail", "where": "Disney California Adventure · Grizzly Peak · Daytime", "park": "DCA", "group": "Disney California Adventure · Grizzly Peak · Daytime", "img": "img/s-santaredwood.jpg", "source": "https://mouseinfo.com/2026/11/guide-santas-holiday-visit-at-dca-for-2026-disney-holidays-santa-photos-elf-games-and-more/", "credit": "MouseInfo", "typical": false}, {"id": "s-bvtree", "cat": "shows", "name": "Buena Vista Street tree lighting", "where": "Disney California Adventure · After dark", "park": "DCA", "group": "Disney California Adventure · After dark", "img": "img/s-bvtree.jpg", "source": "https://disneyland.disney.go.com/entertainment/disney-california-adventure/buena-vista-street-tree-lighting/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "s-danceoff", "cat": "shows", "name": "Guardians of the Galaxy: Awesome Dance Off!", "where": "Disney California Adventure · After dark", "park": "DCA", "group": "Disney California Adventure · After dark", "img": "img/s-danceoff.jpg", "source": "https://disneyland.disney.go.com/entertainment/disney-california-adventure/guardians-galaxy-dance/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "s-woc", "cat": "shows", "name": "World of Color – Season of Light", "where": "Disney California Adventure · After dark", "park": "DCA", "group": "Disney California Adventure · After dark", "img": "img/s-woc.jpg", "source": "https://disneyparksblog.com/dlr/guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Guide)", "typical": false}, {"id": "s-fantasmic", "cat": "shows", "name": "Fantasmic!", "where": "Resort hotels / both parks · Not happening Thursday", "park": "Resort", "group": "Not Happening Thursday (Dec 10)", "img": "img/s-fantasmic.jpg", "source": "https://disneyland.disney.go.com/entertainment/disneyland/fantasmic/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "s-candycanes", "cat": "shows", "name": "Hand-pulled candy canes", "where": "Resort hotels / both parks · Not happening Thursday", "park": "Resort", "group": "Not Happening Thursday (Dec 10)", "img": "img/s-candycanes.jpg", "source": "https://mouseinfo.com/2025/11/details-2025-handmade-candy-cane-schedule-at-disneyland-disney-california-adventure/", "credit": "mouseinfo.com", "typical": false}, {"id": "s-tinkerbell", "cat": "shows", "name": "Tinker Bell at Pixie Hollow", "where": "Resort hotels / both parks · Not happening Thursday", "park": "Resort", "group": "Not Happening Thursday (Dec 10)", "img": "img/s-tinkerbell.jpg", "source": "https://commons.wikimedia.org/wiki/File:Disneyland_Disney_Fairies_Tinker_Bell.jpg", "credit": "Wikimedia Commons — mydisneyadventures (CC BY 2.0) [Disneyland Disney Fairies Tinker Bell.jpg]", "typical": false}, {"id": "x-bucket", "cat": "flex", "name": "Carry a holiday popcorn bucket or sipper", "where": "Disneyland Park · Around the park", "park": "DL", "group": "Disneyland Park · Extras", "img": "img/x-bucket.jpg", "source": "https://wdwnt.com/2026/11/2026-holiday-popcorn-bucket-tumblers-featuring-mickey-friends-arrive-at-disneyland-resort/", "credit": "WDWNT", "typical": false}, {"id": "x-pins", "cat": "flex", "name": "Pin trading lanyard", "where": "Disneyland Park · Around the park", "park": "DL", "group": "Disneyland Park · Extras", "img": "img/x-pins.jpg", "source": "https://mickeyblog.com/2023/01/21/new-mickeys-pals-lanyard-starter-set-fantastic/", "credit": "MickeyBlog", "typical": false}, {"id": "x-mickeyfood", "cat": "flex", "name": "Pose with a Mickey-Shaped Holiday Treat", "where": "Disneyland Park · Around the park", "park": "DL", "group": "Disneyland Park · Extras", "img": "img/x-mickeyfood.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "x-twainpilot", "cat": "flex", "name": "Pilot the Mark Twain Riverboat Wheelhouse", "where": "Disneyland Park · Frontierland", "park": "DL", "group": "Disneyland Park · Extras", "img": "img/x-twainpilot.jpg", "source": "https://commons.wikimedia.org/wiki/File:Mark_Twain_Riverboat_pilothouse.jpg", "credit": "Wikimedia Commons — Dogman15 (CC BY-SA 3.0) [Mark Twain Riverboat pilothouse.jpg]", "typical": false}, {"id": "x-ogas", "cat": "flex", "name": "A drink at Oga's Cantina", "where": "Disneyland Park · Galaxy's Edge", "park": "DL", "group": "Disneyland Park · Extras", "img": "img/x-ogas.jpg", "source": "https://mouseinfo.com/2019/06/swge-guide-inside-ogas-cantina-at-star-wars-galaxys-edge-in-disneyland/", "credit": "mouseinfo.com", "typical": false}, {"id": "x-bluemilkpic", "cat": "flex", "name": "Blue Milk in front of the Millennium Falcon", "where": "Disneyland Park · Galaxy's Edge", "park": "DL", "group": "Disneyland Park · Extras", "img": "img/x-bluemilkpic.jpg", "source": "https://touringplans.com/blog/blue-milk-first-taste-at-galaxys-edge/", "credit": "TouringPlans", "typical": false}, {"id": "x-droid", "cat": "flex", "name": "Build a droid at Droid Depot", "where": "Disneyland Park · Galaxy's Edge", "park": "DL", "group": "Disneyland Park · Extras", "img": "img/x-droid.jpg", "source": "https://disneyland.disney.go.com/shops/disneyland/droid-depot/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "x-saber", "cat": "flex", "name": "Build a lightsaber at Savi's Workshop", "where": "Disneyland Park · Galaxy's Edge", "park": "DL", "group": "Disneyland Park · Extras", "img": "img/x-saber.jpg", "source": "https://wdwnt.com/2019/06/photos-video-review-custom-lightsaber-building-at-savis-workshop-in-star-wars-galaxys-edge/", "credit": "WDWNT", "typical": false}, {"id": "x-bound", "cat": "flex", "name": "Disneybound", "where": "Disneyland Park · Main Street and the castle", "park": "DL", "group": "Disneyland Park · Extras", "img": "img/x-bound.jpg", "source": "https://www.laughingplace.com/w/articles/2015/10/02/dapper-day-at-disneyland/", "credit": "LaughingPlace", "typical": false}, {"id": "x-button", "cat": "flex", "name": "Free celebration buttons from City Hall", "where": "Disneyland Park · Main Street and the castle", "park": "DL", "group": "Disneyland Park · Extras", "img": "img/x-button.jpg", "source": "https://mickeyblog.com/2026/04/12/new-disneyland-button-designs-have-arrived-at-city-hall/", "credit": "MickeyBlog", "typical": false}, {"id": "x-silhouette", "cat": "flex", "name": "Hand-cut silhouette portrait", "where": "Disneyland Park · Main Street and the castle", "park": "DL", "group": "Disneyland Park · Extras", "img": "img/x-silhouette.jpg", "source": "https://mickeyblog.com/2022/08/26/once-again-guests-at-disneyland-can-have-silhouettes-made/", "credit": "MickeyBlog", "typical": false}, {"id": "x-castlepic", "cat": "flex", "name": "Photo in Front of Sleeping Beauty's Winter Castle", "where": "Disneyland Park · Main Street and the castle", "park": "DL", "group": "Disneyland Park · Extras", "img": "img/x-castlepic.jpg", "source": "https://commons.wikimedia.org/wiki/File:Christmas_for_Sleeping_Beauty_Castle_(27682500774).jpg", "credit": "Wikimedia Commons — HarshLight from San Jose, CA, USA (CC BY 2.0) [Christmas for Sleeping Beauty Castle (27682500774).jpg]", "typical": false}, {"id": "x-lamp", "cat": "flex", "name": "Point out the lamp in Walt's apartment window", "where": "Disneyland Park · Main Street and the castle", "park": "DL", "group": "Disneyland Park · Extras", "img": "img/x-lamp.jpg", "source": "https://wdwnt.com/2022/09/photos-disneyland-replaces-iconic-perpetually-illuminated-lamp-in-walt-disneys-main-street-apartment/", "credit": "WDWNT", "typical": false}, {"id": "x-ears", "cat": "flex", "name": "Wear Holiday Mickey / Minnie Ears", "where": "Disneyland Park · Main Street and the castle", "park": "DL", "group": "Disneyland Park · Extras", "img": "img/x-ears.jpg", "source": "https://disneyparksblog.com/dlr/guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Guide)", "typical": false}, {"id": "x-snow", "cat": "flex", "name": "Catch the Main Street \"Snoap\" Snowfall", "where": "Disneyland Park · Main Street, U.S.A.", "park": "DL", "group": "Disneyland Park · Extras", "img": "img/x-snow.jpg", "source": "https://disneyland.disney.go.com/entertainment/disneyland/believe-in-holiday-magic-fireworks/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "x-bench", "cat": "flex", "name": "Visit Walt's Park Bench at the Opera House", "where": "Disneyland Park · Main Street, U.S.A.", "park": "DL", "group": "Disneyland Park · Extras", "img": "img/x-bench.jpg", "source": "https://commons.wikimedia.org/wiki/File:Walt%27s_Bench_(27888499563).jpg", "credit": "Wikimedia Commons — Sam Howzit (CC BY 2.0) [Walt's Bench (27888499563).jpg]", "typical": false}, {"id": "x-bayoudinner", "cat": "flex", "name": "Waterside Dinner Inside Pirates at Blue Bayou", "where": "Disneyland Park · New Orleans Square", "park": "DL", "group": "Disneyland Park · Extras", "img": "img/x-bayoudinner.jpg", "source": "https://commons.wikimedia.org/wiki/File:Blue_Bayou_(27825793881).jpg", "credit": "Wikimedia Commons — Sam Howzit (CC BY 2.0) [Blue Bayou (27825793881).jpg]", "typical": false}, {"id": "x-beaker", "cat": "flex", "name": "Drink from a Pym Tasting Lab Beaker", "where": "Disney California Adventure · Avengers Campus", "park": "DCA", "group": "Disney California Adventure · Extras", "img": "img/x-beaker.jpg", "source": "https://disneyland.disney.go.com/dining/disney-california-adventure/pym-tasting-lab/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "x-dance", "cat": "flex", "name": "Join the Guardians dance-off", "where": "Disney California Adventure · California Adventure", "park": "DCA", "group": "Disney California Adventure · Extras", "img": "img/x-dance.jpg", "source": "https://mouseinfo.com/2021/06/back-again-guardians-of-the-galaxy-awesome-dance-off-debuts-officially-in-avengerscampus/", "credit": "mouseinfo.com", "typical": false}, {"id": "x-sketch", "cat": "flex", "name": "Leave with your own character sketch", "where": "Disney California Adventure · California Adventure", "park": "DCA", "group": "Disney California Adventure · Extras", "img": "img/x-sketch.jpg", "source": "https://disneyland.disney.go.com/attractions/disney-california-adventure/animation-academy/", "credit": "Disneyland Resort (Official)", "typical": false}, {"id": "x-lamplight", "cat": "flex", "name": "Lobster nachos on the water at Lamplight Lounge", "where": "Disney California Adventure · California Adventure", "park": "DCA", "group": "Disney California Adventure · Extras", "img": "img/x-lamplight.jpg", "source": "https://commons.wikimedia.org/wiki/File:Lamplight_Lounge.jpg", "credit": "Wikimedia Commons — Jeremy Thompson (CC BY 2.0) [Lamplight Lounge.jpg]", "typical": false}, {"id": "x-neon", "cat": "flex", "name": "Watch Cars Land Holiday Neon Lighting at Sunset", "where": "Disney California Adventure · Cars Land", "park": "DCA", "group": "Disney California Adventure · Extras", "img": "img/x-neon.jpg", "source": "https://disneyparksblog.com/dlr/guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Guide)", "typical": false}, {"id": "x-matcharun", "cat": "flex", "name": "Holiday Coffee & Matcha Run Across DCA", "where": "Disney California Adventure · Cars Land & Avengers Campus", "park": "DCA", "group": "Disney California Adventure · Extras", "img": "img/x-matcharun.jpg", "source": "https://disneyparksblog.com/dlr/disney-eats-foodie-guide-to-holidays-at-the-disneyland-resort/", "credit": "Disney Parks Blog (2026 Disneyland Holidays Foodie Guide)", "typical": false}, {"id": "x-sipsavor", "cat": "flex", "name": "Sip and Savor Pass Booth Crawl", "where": "Disney California Adventure · Festival of Holidays", "park": "DCA", "group": "Disney California Adventure · Extras", "img": "img/x-sipsavor.jpg", "source": "https://mouseinfo.com/2026/11/food-review-2026-festival-of-holidays-sip-and-savor-pass-worth-it-or-not/", "credit": "MouseInfo", "typical": false}, {"id": "x-mariachiflex", "cat": "flex", "name": "Catch Mariachi Divas Live at Disney California Adventure", "where": "Disney California Adventure · San Fransokyo / Pacific Wharf", "park": "DCA", "group": "Disney California Adventure · Extras", "img": "img/x-mariachiflex.jpg", "source": "https://commons.wikimedia.org/wiki/File%3AAnaheim_Resort%2C_Anaheim%2C_CA%2C_USA_-_panoramio.jpg", "credit": "Wikimedia Commons — Vamsi (CC BY-SA 3.0) [Anaheim Resort, Anaheim, CA, USA - panoramio.jpg]", "typical": false}, {"id": "x-gingerhouse", "cat": "flex", "name": "See the Giant Gingerbread House at Grand Californian", "where": "Disney's Grand Californian Hotel & Spa · Resort Hotels", "park": "Resort", "group": "Resort Hotels · Extras", "img": "img/x-gingerhouse.jpg", "source": "https://wdwnt.com/2026/11/giant-christmas-tree-installed-and-gingerbread-house-completed-at-disneys-grand-californian-hotel-spa/", "credit": "WDWNT", "typical": false}, {"id": "x-sams", "cat": "flex", "name": "Order a Tiki Mug / Uh-Oa! at Trader Sam's", "where": "Disneyland Hotel · Resort Hotels", "park": "Resort", "group": "Resort Hotels · Extras", "img": "img/x-sams.jpg", "source": "https://commons.wikimedia.org/wiki/File%3AUh-Oa%21_-_13883913147.jpg", "credit": "Wikimedia Commons — Sam Howzit (CC BY 2.0) [Uh-Oa! - 13883913147.jpg]", "typical": false}];
+const STORAGE_KEY = "dlr_picklist_2026_v1";
+const CAT_LABELS = {
+  all: "All",
+  rides: "Rides",
+  food: "Food",
+  shows: "Shows",
+  flex: "Performative",
+  picked: "Picked"
+};
+
+let picks = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+let activeTab = "all";
+let searchTerm = "";
+let parkFilter = "all";
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function savePicks() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...picks]));
+}
+
+function renderTabs() {
+  const counts = {
+    all: ITEMS.length,
+    rides: ITEMS.filter(x => x.cat === "rides").length,
+    food: ITEMS.filter(x => x.cat === "food").length,
+    shows: ITEMS.filter(x => x.cat === "shows").length,
+    flex: ITEMS.filter(x => x.cat === "flex").length,
+    picked: picks.size
+  };
+  const el = document.getElementById("tabs");
+  el.innerHTML = ["all", "rides", "food", "shows", "flex", "picked"].map(k => `
+    <button class="tab ${k === "picked" ? "picked-tab" : ""} ${activeTab === k ? "active" : ""}" data-tab="${k}">
+      ${CAT_LABELS[k]} (${counts[k]})
+    </button>
+  `).join("");
+  el.querySelectorAll(".tab").forEach(btn => {
+    btn.onclick = () => {
+      activeTab = btn.dataset.tab;
+      render();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+  });
+}
+
+function getFiltered() {
+  const q = searchTerm.trim().toLowerCase();
+  return ITEMS.filter(it => {
+    if (activeTab === "picked" && !picks.has(it.id)) return false;
+    if (activeTab !== "all" && activeTab !== "picked" && it.cat !== activeTab) return false;
+    if (parkFilter !== "all" && it.park !== parkFilter) return false;
+    if (q && !(it.name.toLowerCase().includes(q) || it.where.toLowerCase().includes(q) || it.group.toLowerCase().includes(q) || it.id.toLowerCase().includes(q))) return false;
+    return true;
+  });
+}
+
+function updatePickUI(cardEl, id) {
+  const isPicked = picks.has(id);
+  if (cardEl) cardEl.classList.toggle("picked", isPicked);
+  document.getElementById("pickCount").textContent = picks.size;
+  document.getElementById("exportBtn").disabled = picks.size === 0;
+  const pickedTab = document.querySelector('.tab[data-tab="picked"]');
+  if (pickedTab) pickedTab.textContent = `Picked (${picks.size})`;
+}
+
+function render() {
+  renderTabs();
+  const rows = getFiltered();
+  document.getElementById("showingCount").textContent = `Showing ${rows.length} of ${ITEMS.length} items`;
+  document.getElementById("pickCount").textContent = picks.size;
+  document.getElementById("exportBtn").disabled = picks.size === 0;
+
+  const list = document.getElementById("list");
+  if (!rows.length) {
+    list.innerHTML = `<div class="empty">No matching items. Try another tab or search.</div>`;
+    return;
+  }
+
+  // Group into ordered sections so 245 items stay super easy to browse on mobile
+  const groups = [];
+  const gmap = new Map();
+  for (const it of rows) {
+    const key = (activeTab === "all" || activeTab === "picked") ? `${CAT_LABELS[it.cat]} · ${it.group}` : it.group;
+    if (!gmap.has(key)) {
+      const arr = [];
+      gmap.set(key, arr);
+      groups.push([key, arr]);
+    }
+    gmap.get(key).push(it);
+  }
+
+  const html = [];
+  for (const [gName, items] of groups) {
+    html.push(`<div class="group-hdr">${esc(gName)}<span>${items.length}</span></div>`);
+    for (const it of items) {
+      const isPicked = picks.has(it.id);
+      html.push(`
+        <div class="card ${isPicked ? "picked" : ""}" data-id="${it.id}">
+          <div class="thumb-wrap">
+            <img src="${it.img}" alt="${esc(it.name)}" loading="lazy" decoding="async" width="400" height="400">
+            ${it.typical ? '<span class="typical-badge">Typical</span>' : ''}
+            <button class="zoom-btn" type="button" data-zoom="${it.id}" aria-label="View full photo">🔍</button>
+          </div>
+          <div class="info">
+            <div class="meta-tags">
+              <span class="tag cat-${it.cat}">${CAT_LABELS[it.cat]}</span>
+              <span class="tag park">${it.park}</span>
+            </div>
+            <div class="name">${esc(it.name)}</div>
+            <div class="where">${esc(it.where)}</div>
+          </div>
+          <div class="check">✓</div>
+        </div>
+      `);
+    }
+  }
+  list.innerHTML = html.join("");
+
+  list.querySelectorAll(".card").forEach(card => {
+    card.onclick = (e) => {
+      if (e.target.closest(".zoom-btn")) return;
+      const id = card.dataset.id;
+      if (picks.has(id)) picks.delete(id);
+      else picks.add(id);
+      savePicks();
+      if (activeTab === "picked") render();
+      else updatePickUI(card, id);
+    };
+  });
+
+  list.querySelectorAll(".zoom-btn").forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      openLightbox(btn.dataset.zoom);
+    };
+  });
+}
+
+function openLightbox(id) {
+  const it = ITEMS.find(x => x.id === id);
+  if (!it) return;
+  document.getElementById("mTitle").textContent = it.name;
+  document.getElementById("mWhere").textContent = `${it.where} · ID: ${it.id}`;
+  document.getElementById("mImg").src = it.img;
+  document.getElementById("mImg").alt = it.name;
+  document.getElementById("mCredit").innerHTML = `
+    <div><strong>Credit:</strong> ${esc(it.credit)}${it.typical ? ' <span style="color:var(--gold);font-weight:700;">(Typical)</span>' : ''}</div>
+    <div style="margin-top:4px;"><strong>Source:</strong> <a href="${esc(it.source)}" target="_blank" rel="noopener">${esc(it.source)}</a></div>
+  `;
+  document.getElementById("photoModal").classList.add("open");
+}
+
+function openPicksModal() {
+  const chosen = ITEMS.filter(x => picks.has(x.id));
+  const groups = { rides: [], food: [], shows: [], flex: [] };
+  chosen.forEach(x => groups[x.cat].push(x));
+  const lines = [`Disneyland & DCA Holiday Picks — Thu, Dec 10, 2026 (${chosen.length} items)`, ""];
+  for (const [k, label] of [["rides", "RIDES"], ["food", "FOOD & DRINKS"], ["shows", "SHOWS"], ["flex", "PERFORMATIVE EXTRAS"]]) {
+    if (!groups[k].length) continue;
+    lines.push(`${label} (${groups[k].length}):`);
+    groups[k].forEach(x => lines.push(`- ${x.name} [${x.park}] (${x.id})`));
+    lines.push("");
+  }
+  document.getElementById("picksText").textContent = lines.join("\n").trim();
+  const shareBtn = document.getElementById("sharePicksBtn");
+  shareBtn.style.display = navigator.share ? "inline-block" : "none";
+  document.getElementById("picksModal").classList.add("open");
+}
+
+document.getElementById("search").oninput = (e) => { searchTerm = e.target.value; render(); };
+document.getElementById("parkFilter").onchange = (e) => { parkFilter = e.target.value; render(); };
+document.getElementById("clearBtn").onclick = () => {
+  if (picks.size && !confirm(`Clear all ${picks.size} picks?`)) return;
+  picks.clear(); savePicks(); render();
+};
+document.getElementById("exportBtn").onclick = openPicksModal;
+document.getElementById("mClose").onclick = () => document.getElementById("photoModal").classList.remove("open");
+document.getElementById("pClose").onclick = () => document.getElementById("picksModal").classList.remove("open");
+document.getElementById("photoModal").onclick = (e) => { if (e.target.id === "photoModal") e.target.classList.remove("open"); };
+document.getElementById("picksModal").onclick = (e) => { if (e.target.id === "picksModal") e.target.classList.remove("open"); };
+document.getElementById("copyPicksBtn").onclick = async () => {
+  const txt = document.getElementById("picksText").textContent;
+  try {
+    await navigator.clipboard.writeText(txt);
+    document.getElementById("copyPicksBtn").textContent = "Copied!";
+    setTimeout(() => document.getElementById("copyPicksBtn").textContent = "Copy Picks", 1500);
+  } catch {}
+};
+document.getElementById("sharePicksBtn").onclick = async () => {
+  const txt = document.getElementById("picksText").textContent;
+  try { await navigator.share({ title: "Disneyland & DCA Picks", text: txt }); } catch {}
+};
+
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  navigator.serviceWorker.register("./sw.js").then((reg) => reg.update()).catch(() => {});
+}
+render();
+</script>
+</body>
+</html>
